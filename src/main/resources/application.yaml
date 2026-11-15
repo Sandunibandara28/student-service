@@ -4,7 +4,7 @@ server:
 
 spring:
   datasource:
-    url: jdbc:postgresql://ousl-student-db.cxeqayi8sw4a.ap-southeast-2.rds.amazonaws.com:5432/ousl_db?sslmode=require
+    url: jdbc:postgresql://${DB_HOST}:5432/ousl_db?sslmode=require
     username: ${DB_USER:postgres}
     password: ${DB_PASS:awslab2026}
     driver-class-name: org.postgresql.Driver
