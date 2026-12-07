@@ -24,19 +24,19 @@ public class StudentApplication {
         SpringApplication.run(StudentApplication.class, args);
     }
 
-    // READ - Get all students
+    // Read - Get all students
     @GetMapping
     public List<Student> getStudents() {
         return repository.findAll();
     }
 
-    // CREATE - Add a student
+    // Create - Add a student
     @PostMapping
     public Student addStudent(@RequestBody Student student) {
         return repository.save(student);
     }
 
-    // UPDATE - Update an existing student
+    // Update - Update an existing student
     @PutMapping("/{id}")
     public Student updateStudent(
             @PathVariable Long id,
@@ -52,16 +52,17 @@ public class StudentApplication {
         return repository.save(existing);
     }
 
-    // DELETE - Delete a student
+    // Delete - Delete a student
     @DeleteMapping("/{id}")
     public void deleteStudent(@PathVariable Long id) {
         repository.deleteById(id);
     }
 }
 
-@Entity
-@Table(name = "students")
-class Student {
+    // Student entity mapped to the database table
+    @Entity
+    @Table(name = "students")
+    class Student {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -71,11 +72,13 @@ class Student {
 
     public Student() {}
 
+    // Constructor to initialize student details
     public Student(String name, String course) {
         this.name = name;
         this.course = course;
     }
 
+    // Getters and setters
     public Long getId() {
         return id;
     }
