@@ -1,4 +1,3 @@
-
 package lk.ousl.api;
 
 import jakarta.persistence.*;
@@ -100,6 +99,7 @@ public class StudentApplication {
     }
 }
 
+// Provides database operations for student records
 interface StudentRepository
         extends JpaRepository<Student, Long> {
 }
